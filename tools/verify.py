@@ -78,7 +78,7 @@ def solve3(a, b):
     return [m[i][3] / m[i][i] for i in range(3)]
 
 
-def newton(t, x, y, z, iters=120):
+def newton(t, x, y, z, iters=120, negative=False, lo=D(-1e4)):
     for _ in range(iters):
         g = grad(t, x, y, z)
         if max(abs(v) for v in g) < D("1e-50"):
@@ -104,6 +104,9 @@ def newton(t, x, y, z, iters=120):
         lam = D(1)
         for _ in range(10):
             nx, ny, nz = x + lam * st[0], y + lam * st[1], z + lam * st[2]
+            if negative and not (lo < nx < 0 and lo < ny < 0 and lo < nz < 0):
+                lam /= 2
+                continue
             if max(abs(v) for v in grad(t, nx, ny, nz)) < f0 or lam < D("0.02"):
                 break
             lam /= 2
@@ -188,11 +191,25 @@ def main(path):
           and x1[2] < 1 / (1 - x1[0] * x1[1]))
 
     # own Newton, own starts: must land on the certified points
-    q0 = newton(t, D("0.37"), D("0.41"), D("0.79"))
+    q0 = None
+    for st in (("0.37", "0.41", "0.79"), ("0.5", "0.5", "0.5"), ("0.25", "0.35", "0.7")):
+        cand = newton(t, *(D(v) for v in st))
+        if cand and all(0 < v < 1 for v in cand):
+            q0 = cand
+            break
     check("independent Newton reaches (x0,y0,z0)",
           q0 is not None and max(abs(q0[i] - x0[i]) for i in range(3)) < TOL_PT,
           "" if q0 is None else "%.1e" % float(max(abs(q0[i] - x0[i]) for i in range(3))))
-    q1 = newton(t, D("-4.5"), D("-1.3"), D("-0.8"))
+    q1 = None
+    for st in (("-4.5", "-1.3", "-0.8"), ("-3", "-1.8", "-1"), ("-2", "-2", "-2"),
+               ("-10", "-0.5", "-0.5"), ("-50", "-0.2", "-0.2"), ("-1.5", "-1.5", "-1"),
+               ("-200", "-0.1", "-0.1"), ("-20", "-0.2", "-0.2"), ("-8", "-2", "-1"),
+               ("-1000", "-0.2", "-0.2")):
+        cand = newton(t, *(D(v) for v in st), negative=True)
+        if (cand and all(v < 0 for v in cand) and cand[0] * cand[1] > 1
+                and cand[2] < 1 / (1 - cand[0] * cand[1])):
+            q1 = cand
+            break
     check("independent Newton reaches (x1,y1,z1)",
           q1 is not None and max(abs(q1[i] - x1[i]) for i in range(3)) < TOL_PT,
           "" if q1 is None else "%.1e" % float(max(abs(q1[i] - x1[i]) for i in range(3))))

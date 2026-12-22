@@ -14,15 +14,38 @@ _PAIRS = [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)]
 
 
 _L4 = []
+_CACHE = None
+
+
+def _cache_path():
+    import os
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)), "_level4.json")
 
 
 def level4_quotients():
-    """The 30 level-4 quotients (numerator symbols, denominator symbols)."""
+    """The 30 level-4 quotients (numerator symbols, denominator symbols).
+
+    The group closure takes ~14 s, so the result is cached on disk; it is
+    derived, not transcribed, and tests/test_group.py re-derives it."""
+    global _CACHE
     if _L4:
+        return list(_L4)
+    import json
+    import os
+    cp = _cache_path()
+    if os.path.exists(cp):
+        with open(cp) as fh:
+            _L4[:] = [(tuple(a), tuple(b)) for a, b in json.load(fh)]
         return list(_L4)
     _n, q, _lv = group.level_table()
     out = sorted((num, den) for (lv, num, den) in q if lv == 4)
     _L4[:] = out
+    try:
+        import json
+        with open(_cache_path(), "w") as fh:
+            json.dump([[list(a), list(b)] for a, b in out], fh)
+    except OSError:
+        pass
     return list(out)
 
 

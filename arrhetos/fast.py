@@ -44,12 +44,15 @@ _GRID = {}
 
 
 def grid_for(vals):
-    key = tuple(sorted(set(vals)))
+    # One grid per maximum value covers every breakpoint k/v with v <= max, so
+    # it is a refinement of the tuple's own grid and gives the same integrals
+    # while costing one construction per max instead of one per tuple.
+    key = max(vals)
     g = _GRID.get(key)
     if g is not None:
         return g
     pts = {0.0, 1.0}
-    for v in key:
+    for v in range(1, key + 1):
         for k in range(1, v + 1):
             pts.add(k / v)
     b = np.array(sorted(pts))
@@ -196,16 +199,25 @@ EXT_STARTS = ((-3.0, -1.8, -1.0), (-2.0, -2.0, -2.0), (-5.0, -1.2, -0.9),
               (-50.0, -0.2, -0.2), (-100.0, -0.3, -0.3), (-1.2, -20.0, -0.3))
 
 
+_SEED = {"in": None, "out": None}
+
+
 def measure_fast(t, starts=INT_STARTS, ext=EXT_STARTS):
-    """(c0, c1, M, N, Q, iE, iE2, c2, mu) in float64, or None."""
+    """(c0, c1, M, N, Q, iE, iE2, c2, mu) in float64, or None.
+
+    The last successful pair of stationary points is tried first: the census
+    walks the box in a smooth order, so consecutive tuples are close and Newton
+    converges in two or three steps from the previous answer.
+    """
     ins = None
-    for st in starts:
+    order = ([_SEED["in"]] if _SEED["in"] else []) + list(starts)
+    for st in order:
         p = _newton(t, *st)
         if p and 0 < p[0] < 1 and 0 < p[1] < 1 and 0 < p[2] < 1:
             ins = p
             break
     out = None
-    for st in ext:
+    for st in ([_SEED["out"]] if _SEED["out"] else []) + list(ext):
         p = _newton(t, *st, positive=False)
         if (p and -1e4 < p[0] < 0 and -1e4 < p[1] < 0 and -1e4 < p[2] < 0
                 and p[0] * p[1] > 1 and p[2] < 1 / (1 - p[0] * p[1])):
@@ -213,6 +225,8 @@ def measure_fast(t, starts=INT_STARTS, ext=EXT_STARTS):
             break
     if ins is None or out is None:
         return None
+    _SEED["in"] = ins
+    _SEED["out"] = out
     c0 = -_logf_abs(t, *ins)
     c1 = _logf_abs(t, *out)
     vals = list(t) + list(_primed(t))

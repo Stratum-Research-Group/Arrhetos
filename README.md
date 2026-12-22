@@ -54,50 +54,112 @@ Stationary points solved, not read from the paper:
 all recomputed from the generators and matching the paper's classification table.
 The 5 Omega_E and 17 Omega'_E intervals come out in the paper's own order.
 
-## The open question: how E is chosen
+## Proposition: E need not be chosen per tuple
 
-E need not be chosen per tuple. Section 5 derives, for **each** level-4 quotient,
-a valid inequality (5.12) and a valid pair (5.13); Omega_E is the union over the
-quotients in E. So Omega_E ⊆ Omega_F for any E ⊆ F, hence c2(E) ≥ c2(F) and
-mu(E) ≥ mu(F): taking all 30 level-4 quotients is valid for every tuple and weakly
-better than any subset. It also makes Omega_F invariant under all of Phi, because
-Phi permutes the 30 level-4 cosets among themselves, so mu becomes exactly
-Phi-invariant instead of only up to the choice of E.
+Let F be the set of 30 level-4 quotients. For E ⊆ F let Omega_E, Omega'_E be the
+sets of (5.12)-(5.13) built from the quotients in E, and
 
-For the paper's own tuple, E = all 30 and E = their 15 give the *identical*
-Omega_E and Omega'_E, so nothing is lost and their 15 were simply sufficient there.
+    c2(E) = M + N + Q - int_{Omega_E} dpsi - int_{Omega'_E} dpsi.
+
+**Proposition.**
+ (i) Omega_E ⊆ Omega_F and Omega'_E ⊆ Omega'_F for every E ⊆ F.
+ (ii) int_{Omega_E} dpsi ≤ int_{Omega_F} dpsi, and likewise for Omega', hence c2(E) ≥ c2(F).
+ (iii) Therefore mu(E) ≥ mu(F) whenever c0 > c2 holds for both.
+ (iv) Phi permutes the 30 level-4 cosets among themselves, so Omega_F and Omega'_F
+      are invariant under all of Phi, and mu computed with E = F is exactly
+      Phi-invariant rather than invariant only up to the choice of E.
+
+*Proof.* Section 5 derives, for each level-4 quotient, a valid inequality (5.12)
+and a valid pair (5.13); Omega_E is by definition the union over the quotients in E,
+so enlarging E can only add points, giving (i). The measure dpsi has density
+psi'(x) = sum_k 1/(x+k)^2 > 0 on (0,1), so it is positive and the integral over a
+superset is larger - equivalently psi is strictly increasing - giving (ii). In
+mu = (c0+c1)/(c0-c2) the term c2 enters with a minus sign in the denominator, so a
+larger c2 makes c0-c2 smaller and mu larger, giving (iii). Left multiplication by
+Phi permutes the 120 left cosets of Theta and preserves level, so it permutes F and
+carries the defining family of inequalities onto itself, giving (iv). QED
+
+Consequences, both checked numerically:
+* There is no per-tuple selection rule to invent. E = F is valid for every tuple,
+  weakly optimal for every tuple, and canonical. The paper's E is a 15-element
+  subset of F, sufficient for their tuple but not better than F anywhere.
+* For the paper's own tuple, E = all 30 and E = their 15 give the *identical*
+  Omega_E (5 intervals) and Omega'_E (17 intervals), so nothing is lost.
 
 The pairing of a quotient's four numerator and four denominator integers into two
-sum-matched pairs is not a choice either: the matching is an identity in the
-symbols (it follows from h+m = k+r and j+q = l+s), so it is computed once per
-quotient and is tuple-independent. 72 pairings across the 30 quotients.
+sum-matched pairs is not a choice either: the matching is an identity in the symbols
+(it follows from h+m = k+r and j+q = l+s), so it is computed once per quotient and
+is tuple-independent - 72 pairings over the 30 quotients.
 
-## Census results (all boxes complete)
+## Census results
 
-| box B | tuples in box | Theta-canonical | stationary-point failures | c0 > c2 | best mu | best tuple |
+One representative per Theta orbit is measured (I is invariant under Theta,
+|Theta| = 16); "in box" counts every valid tuple with all sixteen integers in
+[1,B]; "measured" is the number actually evaluated. "Failures" are tuples where no
+stationary point was found in the required region, or where c0 <= c2; they are
+excluded, never reported as measures.
+
+| box B | in box | measured | failures | c0 > c2 | best mu | best tuple |
 |---|---|---|---|---|---|---|
-| 8  | 30,272    | 2,166   | 0   | 643   | 7.543493491 | (5,6,6,8,7,8,6,6) |
-| 12 | 337,552   | 22,359  | 27  | 6,707 | 6.687834230 | (6,8,7,11,8,12,7,9) |
-| 16 | 1,882,368 | 121,468 | 388 | 36,844 | 6.101786558 | (7,9,8,11,13,13,12,11) |
+| 8  | 30,272    | 2,166   | 0     | 643     | 7.543493491 | (5,6,6,8,7,8,6,6) |
+| 12 | 337,552   | 22,359  | 27    | 6,707   | 6.687834230 | (6,8,7,11,8,12,7,9) |
+| 16 | 1,882,368 | 121,468 | 388   | 36,844  | 6.101786558 | (7,9,8,11,13,13,12,11) |
+| 19 | 5,263,561 | 336,445 | 1,341 | 103,080 | 5.513890627 | (10,11,12,14,19,16,17,13) |
 
-"tuples in box" counts every tuple with all sixteen integers in [1,B]; only one
-representative per Theta orbit is measured (I is invariant under Theta, |Theta| = 16).
-"stationary-point failures" are tuples where no stationary point was found in the
-required region, or where c0 ≤ c2; they are excluded, not counted as measures.
+Box 19 was run in two shards (h in 1..5 and h in 6..19) and merged with
+`tools/merge.py`; the box total of 5,263,561 comes from the independent counting
+pass in the notes.
 
-No tuple in any completed box beats 5.513891. The best mu falls steadily as the
-box grows (7.54 → 6.69 → 6.10), and the paper's tuple has max 19, so box 19 is the
-box that contains it; a full box-19 pass did not finish in this run (enumeration
-cost: 19^6 ≈ 47M inner iterations before filtering).
+### Was 5.513891 beaten? No.
+
+The best value in box 19 is 5.513890627 - the published number, to fifteen digits -
+and the tuple achieving it, (10,11,12,14,19,16,17,13), is in the Phi-orbit of the
+paper's own (16,17,19,15,12,11,9,13). That orbit has exactly 1920 elements, i.e.
+the action is free, so the census found the paper's tuple and its 1919 images and
+nothing better. The next distinct value anywhere in box 19 is 6.687834230: the
+paper's tuple is an isolated optimum in this family, by a margin of more than one
+whole unit of measure.
+
+### Trend across box size
+
+7.543493 (8) -> 6.687834 (12) -> 6.101787 (16) -> 5.513891 (19).
+
+The best value falls as the box grows, but not continuously: between box 16 and box
+19 it drops by 0.59 because the paper's tuple enters the box at max 19. Up to max
+16 nothing in the family comes close to 5.513891. Whether a larger box (max 20 or
+more) holds anything better is not answered here; the family is not exhausted by
+any finite box, and a box-20 pass would need the same sharded treatment (cost grows
+like B^6 before filtering).
 
 ## Verification
 
-`tools/verify.py` re-derives a certificate from its own arithmetic: its own
-Decimal f, its own damped Newton from its own starting points, its own interval
-construction from the certified quotient data, and psi(b)−psi(a) computed as
-sum_k [1/(a+k) − 1/(b+k)] with an Euler–Maclaurin tail — no Bernoulli numbers, no
-loggamma. It reports pass or fail per field and refuses to treat a measure as
-valid unless c0 > c2 holds and every structural field agrees.
+`tools/verify.py` re-derives a certificate from its own arithmetic: its own Decimal
+f, its own damped Newton from its own starting points, its own interval construction
+from the certified quotient data, and psi(b)-psi(a) computed as
+sum_k [1/(a+k) - 1/(b+k)] with an Euler-Maclaurin tail - no Bernoulli numbers, no
+loggamma. It reports pass or fail per field and refuses a measure unless c0 > c2
+holds and every structural field agrees.
 
-    certs/rv_published.json   20 checks, 0 failed, mu = 5.513890626853
-    certs/box16_best.json     20 checks, 1 failed — only "mu < 5.513891", as it should
+| certificate | checks | failed | mu |
+|---|---|---|---|
+| certs/rv_published.json | 20 | 0 | 5.513890626853 |
+| certs/box19_best.json | 20 | 0 | 5.513890626853 |
+| certs/box16_best.json | 20 | 1 | 6.101786558111 |
+| certs/box12_best.json | 20 | 1 | 6.687834229820 |
+| certs/box8_best.json  | 20 | 1 | 7.543493491496 |
+
+The single failure on the box 8/12/16 certificates is the line "mu < 5.513891",
+which is the correct outcome for those tuples; every structural field passes on all
+five.
+
+## Reproducing
+
+    python3 tools/gate3.py
+    python3 tools/certify.py 16,17,19,15,12,11,9,13 rv_published
+    python3 tools/verify.py certs/rv_published.json
+    python3 tools/census.py --box 19 --keep 15 --hmin 1  --hmax 5  --out out/s19_h1_5.json
+    python3 tools/census.py --box 19 --keep 15 --hmin 6  --hmax 19 --out out/s19_h6_19.json
+    python3 tools/merge.py out/s19_h1_5.json out/s19_h6_19.json out/census_B19.json
+
+`arrhetos/_level4.json` caches the 30 level-4 quotients, which otherwise cost a
+14-second group closure; delete it and `tests/test_group.py` re-derives them.

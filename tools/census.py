@@ -43,7 +43,11 @@ def primed(t):
 
 
 def enumerate_box(B, hmin=1, hmax=None):
-    """Yield every valid tuple with all sixteen integers in [1, B]."""
+    """Every valid tuple with all sixteen integers in [1, B].
+
+    The innermost loop over q is replaced by the intersection of the linear
+    constraints, which is what makes a full box 19 pass affordable.
+    """
     for h in range(hmin, (hmax or B) + 1):
         for j in range(1, B + 1):
             for k in range(1, B + 1):
@@ -52,14 +56,24 @@ def enumerate_box(B, hmin=1, hmax=None):
                         r = h + m - k
                         if r < 1 or r > B:
                             continue
-                        for q in range(1, B + 1):
-                            s = j + q - l
-                            if s < 1 or s > B:
+                        if not (1 <= h + l - j <= B):
+                            continue
+                        if not (1 <= j + m - k <= B):
+                            continue
+                        if not (1 <= l + r - m <= B):
+                            continue
+                        if not (1 <= m + j - l <= B):
+                            continue
+                        lo = max(1, l - j + 1, l - k + 1, r - h + 1, r + l - B,
+                                 1 + l + h - j - k)
+                        hi = min(B, B + l - j, B + l - k, B + r - h, r + l - 1,
+                                 B + l + h - j - k)
+                        for q in range(lo, hi + 1):
+                            s2 = j + q - l
+                            t = (h, j, k, l, m, q, r, s2)
+                            if t[0] != min(t):
                                 continue
-                            t = (h, j, k, l, m, q, r, s)
-                            if min(primed(t)) < 1:
-                                continue
-                            if max(t + primed(t)) > B:
+                            if canonical(t) != t:
                                 continue
                             yield t
 
@@ -82,8 +96,6 @@ def main():
     hist = {}
     for t in enumerate_box(B, args.hmin, args.hmax):
         seen += 1
-        if canonical(t) != t:
-            continue
         visited += 1
         r = measure_fast(t)
         if r is None:
