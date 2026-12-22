@@ -1,5 +1,18 @@
 # Arrhetos — census harness for the Rhin–Viola family
 
+<p align="center">
+  <img src="assets/arrhetos_logo.jpg" width="700" alt="Arrhetos" />
+</p>
+
+<p align="center">
+  <a href="RESULTS.md"><img src="https://img.shields.io/badge/mu(zeta(3))-%3C%3D%205.513890627-2ea44f.svg" alt="measure" /></a>
+  <a href="arrhetos/group.py"><img src="https://img.shields.io/badge/group-1920%20elements%20%7C%2030%20level--4%20quotients-00599C.svg" alt="group" /></a>
+  <a href="RESULTS.md"><img src="https://img.shields.io/badge/census-boxes%208%20to%2024-blue.svg" alt="census" /></a>
+  <a href="tools/verify.py"><img src="https://img.shields.io/badge/verifier-20%2F20%2C%20zero%20imports-6f42c1.svg" alt="verifier" /></a>
+  <a href="https://www.python.org"><img src="https://img.shields.io/badge/python-3.10%2B-3776AB.svg" alt="python" /></a>
+  <a href="https://github.com/Stratum-Research-Group"><img src="https://img.shields.io/badge/owner-Stratum%20Research%20Group-black.svg" alt="owner" /></a>
+</p>
+
 Reproduction and census of the triple-integral family behind
 
 > G. Rhin, C. Viola, *The group structure for ζ(3)*, Acta Arithmetica 97 (2001), 269–293,
@@ -165,3 +178,4 @@ five.
 
 `arrhetos/_level4.json` caches the 30 level-4 quotients, which otherwise cost a
 14-second group closure; delete it and `tests/test_group.py` re-derives them.
+
