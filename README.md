@@ -65,26 +65,28 @@ sets of (5.12)-(5.13) built from the quotients in E, and
  (i) Omega_E ⊆ Omega_F and Omega'_E ⊆ Omega'_F for every E ⊆ F.
  (ii) int_{Omega_E} dpsi ≤ int_{Omega_F} dpsi, and likewise for Omega', hence c2(E) ≥ c2(F).
  (iii) Therefore mu(E) ≥ mu(F) whenever c0 > c2 holds for both.
- (iv) Phi permutes the 30 level-4 cosets among themselves, so Omega_F and Omega'_F
-      are invariant under all of Phi, and mu computed with E = F is exactly
-      Phi-invariant rather than invariant only up to the choice of E.
+*Correction, from the box-19..22 runs:* an earlier version of this file claimed (iv)
+that Omega_F is invariant under all of Phi, because "Phi permutes the 30 level-4
+cosets". That is wrong. Left multiplication by g sends the left coset Theta*rho to
+g*Theta*rho = (g*Theta*g^-1)*g*rho, a coset of the conjugate subgroup, not of Theta -
+Theta is not normal in Phi. And mu is demonstrably not Phi-invariant: the 1920
+images of the paper's tuple give many different values. Sampling 40 of them:
 
-*Proof.* Section 5 derives, for each level-4 quotient, a valid inequality (5.12)
-and a valid pair (5.13); Omega_E is by definition the union over the quotients in E,
-so enlarging E can only add points, giving (i). The measure dpsi has density
-psi'(x) = sum_k 1/(x+k)^2 > 0 on (0,1), so it is positive and the integral over a
-superset is larger - equivalently psi is strictly increasing - giving (ii). In
-mu = (c0+c1)/(c0-c2) the term c2 enters with a minus sign in the denominator, so a
-larger c2 makes c0-c2 smaller and mu larger, giving (iii). Left multiplication by
-Phi permutes the 120 left cosets of Theta and preserves level, so it permutes F and
-carries the defining family of inequalities onto itself, giving (iv). QED
+    5.513890627 (8 of the 40)   5.5174   5.5244   5.5313   5.5344   5.5423
+    5.5451   5.5499   5.5572   5.5754   5.5881   5.5949   5.5985   6.04 ... 6.27
 
-Consequences, both checked numerically:
-* There is no per-tuple selection rule to invent. E = F is valid for every tuple,
-  weakly optimal for every tuple, and canonical. The paper's E is a 15-element
-  subset of F, sufficient for their tuple but not better than F anywhere.
-* For the paper's own tuple, E = all 30 and E = their 15 give the *identical*
-  Omega_E (5 intervals) and Omega'_E (17 intervals), so nothing is lost.
+So only parts (i)-(iii) hold, and they hold per tuple: for a fixed tuple, E = F
+dominates every subset. What is invariant is Theta, not Phi: I is invariant under
+Theta = <theta, sigma> (Section 2), which is why the census measures one tuple per
+Theta orbit and not per Phi orbit. The paper's remark that Phi-equivalent choices
+"give the same irrationality measure" is about the asymptotic measure attached to
+the integral family, not about mu computed by Theorem 5.1 from a fixed tuple with a
+fixed E - and the numbers above show the difference is real.
+
+A second consequence, and the sharpest statement the census supports: the tuples
+just above the optimum are other representatives of the paper's own Phi-orbit. The
+paper chose the best representative of that orbit, and no representative of any
+other orbit in any box up to 22 comes below 5.517424330.
 
 The pairing of a quotient's four numerator and four denominator integers into two
 sum-matched pairs is not a choice either: the matching is an identity in the symbols

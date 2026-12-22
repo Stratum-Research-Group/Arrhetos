@@ -94,6 +94,9 @@ def main():
     valid = 0
     best = []
     hist = {}
+    seen_mu = set()   # keep the best tuple per DISTINCT mu value: Phi-images all
+                      # share a mu exactly, and without this a single orbit can
+                      # fill the keep-list and hide every other value
     for t in enumerate_box(B, args.hmin, args.hmax):
         seen += 1
         visited += 1
@@ -107,6 +110,10 @@ def main():
         valid += 1
         b = round(mu, 3)
         hist[b] = hist.get(b, 0) + 1
+        key = round(mu, 11)
+        if key in seen_mu:
+            continue
+        seen_mu.add(key)
         if len(best) < args.keep or mu < best[-1][0]:
             best.append((mu, t, c0, c1, c2, M, N, Q, iE, iE2))
             best.sort(key=lambda z: z[0])
